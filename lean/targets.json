@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "14090cefc36620e98858b56ab214d7d65d96d891feef640e8e073b1dc6ade087",
-      "source": {
-        "revision": "ed72bbe3c9d30d268780b4b14dd928ac6ab641f8",
-        "path": "README.md",
-        "sha256": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56",
-        "authors": [
-          "Dionne Ibarra",
-          "Alex Landry",
-          "Gabriel Montoya-Vega",
-          "Józef H. Przytycki"
-        ],
-        "locator": "arXiv:2311.18059v1, Section 4, Conjecture 4.1, page 12",
-        "prior_credit": "Ibarra, Landry, Montoya-Vega and Przytycki posed Conjecture 4.1. Their Proposition 2.5 gives the product formula, Proposition 2.6 proves unimodality after the first uniform convolution, and Corollary 2.7 proves the symmetric case. The pinned Trureturing Lean theorem proves the full conjecture for arbitrary order."
-      },
       "reading": {
         "en": {
           "statement": "Let $T$ be a finite plane rooted star with $n$ rays. Assign each ray a delay of $1$ or $2$, in arbitrary order. Then the delayed plucking polynomial $Q(T,f)$ is unimodal. In other words, there is a nonnegative coefficient index up to which the coefficients weakly increase and after which they weakly decrease.",
@@ -38,7 +23,46 @@
           "title": "Ibarra 等人关于星形树带延迟摘叶多项式单峰性的猜想 4.1",
           "value": "第一次摘叶后，所有保留射线的延迟都变为一。对于至少有一条射线的星形树，其多项式是首次摘叶对应的多项式与一个 q 阶乘的乘积。第一个因子的系数可以是任意的零一序列。对于至少有两条射线的星形树，所引证明表明，第一次与一段全为一的系数序列卷积后得到弱单峰序列，其后的同类卷积保持单峰性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The root-only star gives one. A single ray gives one for delay one and zero for delay two. A nonempty all-two assignment gives the empty sum zero. The all-one assignment gives the q-factorial for the original number of rays. Constant and zero polynomials have a peak at zero. The weak inequalities allow a plateau, and missing terms and indices past the degree have coefficient zero.",
+        "correspondence": {
+          "conclusion": "There is a natural coefficient index through which the coefficients weakly increase and from which they weakly decrease. Lean uses every natural index with the usual zero coefficients past the degree.",
+          "correspondence": "Enumerating the rays from the right identifies every finite plane rooted star, up to order-preserving relabeling, with a root and Fin n. The map i.succAbove skips exactly the deleted index and preserves the remaining order. The right-edge weight in Definition 1.2 becomes q to the power i. The target and upstream recurrences are equal by induction. Nonnegativity of the coefficients makes the finite and zero-padded peak formulations equivalent.",
+          "definitions": "A ray is a leaf directly attached to the root. A ray’s right-to-left index counts the edges on its right. The root-only polynomial is one. The nonempty recursion sums the terms for delay-one rays. Each term deletes that ray, preserves the others’ order, lowers their delays by one with floor one, and multiplies the resulting polynomial by q to the index of the deleted ray.",
+          "hypotheses": "The star is finite, plane and rooted. Every ray has delay one or two. Every natural number of rays is allowed, and the delay assignment can be any function on the ordered rays.",
+          "reviewer": "site-review-npuRd-QmudzNlIB01eKNUlxy6z8xXdj1pgOiZfMr3XU",
+          "scope": "Entry 4D11 revision 1 covers Conjecture 4.1 and both localizations. Open Problem 4.2, registered separately as 3084, concerns valley-shaped positive delays on general plane rooted trees and has its own refutation. The unnumbered question on star delays one, two or three and the delay-four family in Example 3.1 are separate.",
+          "source_statement": "Dionne Ibarra, Alex Landry, Gabriel Montoya-Vega and Józef H. Przytycki, Exploring Unimodality of the Plucking Polynomial with Delay Function, arXiv:2311.18059v1, Section 4, Conjecture 4.1, p. 12. The displayed recursion, mixed-delay example and equivalent nonempty-star product are in Definition 1.7 and Example 1.8 (p. 4) and Proposition 2.5 (p. 7). https://arxiv.org/pdf/2311.18059v1#page=12"
+        },
+        "dependencies": "The target imports Mathlib’s polynomial coefficient and finite big-operator modules. The pinned Trureturing theorem proves the result via starPlucking_factorization, unimodal_first_window, unimodal_window and unimodal_mul_qFactorial. The original paper provides the recursion, the factorization, the first uniform convolution and the symmetric case. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/PluckingPolynomial/IbarraStarUnimodality.lean#L305-L351",
+        "domains": "All n in the natural numbers, all functions from the ordered set Fin n to the natural numbers whose values are one or two, and all natural coefficient indices. The polynomial has integer coefficients, which are nonnegative by the recurrence.",
+        "evidence": {
+          "audit_sha256": "08c7312a1ff82ca5a3acb72f5b1208536dc019b4f982ae47818fab8e4fca6ae2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "069f4533a874bbf1c8647cef0d2a5bec576d9b0726acf0def65616799625bbc3"
+        },
+        "nonvacuity": "Every binary eligibility sequence specifies actual ordered delays. For four rays from right to left with delays one, two, one, two, the eligibility coefficients are 1, 0, 1, 0 and the plucking coefficients from degree zero through five are 1, 2, 3, 3, 2, 1. The delays rise, fall and rise, and the eligibility coefficients are asymmetric.",
+        "preparer": "site-publication-ed72bbe3c9d30d268780b4b14dd928ac6ab641f8",
+        "reviewer": "site-review-npuRd-QmudzNlIB01eKNUlxy6z8xXdj1pgOiZfMr3XU",
+        "source_sha256": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56",
+        "target_digest": "14090cefc36620e98858b56ab214d7d65d96d891feef640e8e073b1dc6ade087"
+      },
+      "source": {
+        "authors": [
+          "Dionne Ibarra",
+          "Alex Landry",
+          "Gabriel Montoya-Vega",
+          "Józef H. Przytycki"
+        ],
+        "locator": "arXiv:2311.18059v1, Section 4, Conjecture 4.1, page 12",
+        "path": "README.md",
+        "prior_credit": "Ibarra, Landry, Montoya-Vega and Przytycki posed Conjecture 4.1. Their Proposition 2.5 gives the product formula, Proposition 2.6 proves unimodality after the first uniform convolution, and Corollary 2.7 proves the symmetric case. The pinned Trureturing Lean theorem proves the full conjecture for arbitrary order.",
+        "revision": "ed72bbe3c9d30d268780b4b14dd928ac6ab641f8",
+        "sha256": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56"
+      },
+      "state": "ready",
+      "target_digest": "14090cefc36620e98858b56ab214d7d65d96d891feef640e8e073b1dc6ade087"
     }
   }
 }
