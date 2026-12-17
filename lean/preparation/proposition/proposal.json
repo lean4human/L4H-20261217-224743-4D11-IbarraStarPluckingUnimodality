@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite plane rooted star with $n$ rays. Assign each ray a delay of $1$ or $2$, in arbitrary order.",
+      "id": "every-ordered-star-and-delay-assignment",
+      "lean_fragment": "/-- Conjecture 4.1 of Ibarra, Landry, Montoya-Vega and Przytycki,\narXiv:2311.18059v1, p. 12. Every ordered assignment of delays one or two\non a finite plane rooted star yields weakly unimodal coefficients. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (f : Fin n → ℕ), (∀ i, f i = 1 ∨ f i = 2) →\n    ∃ peak : ℕ,\n      (∀ i j : ℕ, i ≤ j → j ≤ peak →\n        (ibarraStarPlucking n f).coeff i ≤ (ibarraStarPlucking n f).coeff j) ∧\n      (∀ i j : ℕ, peak ≤ i → i ≤ j →\n        (ibarraStarPlucking n f).coeff j ≤ (ibarraStarPlucking n f).coeff i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The root-only star has polynomial $1$.",
+      "id": "root-only-base-case",
+      "lean_fragment": "noncomputable def ibarraStarPlucking : (n : ℕ) → (Fin n → ℕ) → Polynomial ℤ\n  | 0, _ => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a nonempty star, index the current rays from right to left starting at zero. For each ray of delay $1$ at index $i$, delete it and keep the order of the surviving rays. Replace each surviving delay $d$ by $\\max(1,d-1)$, multiply the resulting star’s polynomial by $q^i$, and sum over the eligible rays. The empty sum is $0$.",
+      "id": "eligible-rays-and-order-preserving-deletion",
+      "lean_fragment": "noncomputable def ibarraStarPlucking : (n : ℕ) → (Fin n → ℕ) → Polynomial ℤ\n  | 0, _ => 1\n  | n + 1, f =>\n    ∑ i : Fin (n + 1),\n      if f i = 1 then\n        Polynomial.X ^ i.val * ibarraStarPlucking n (fun j => max 1 (f (i.succAbove j) - 1))\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then the delayed plucking polynomial $Q(T,f)$ is unimodal. In other words, there is a nonnegative coefficient index up to which the coefficients weakly increase and after which they weakly decrease.",
+      "id": "weak-coefficient-peak",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (f : Fin n → ℕ), (∀ i, f i = 1 ∨ f i = 2) →\n    ∃ peak : ℕ,\n      (∀ i j : ℕ, i ≤ j → j ≤ peak →\n        (ibarraStarPlucking n f).coeff i ≤ (ibarraStarPlucking n f).coeff j) ∧\n      (∀ i j : ℕ, peak ≤ i → i ≤ j →\n        (ibarraStarPlucking n f).coeff j ≤ (ibarraStarPlucking n f).coeff i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Coefficients beyond the degree are zero, and the zero polynomial is unimodal.",
+      "id": "zero-padding-and-zero-polynomial",
+      "lean_fragment": "noncomputable def ibarraStarPlucking : (n : ℕ) → (Fin n → ℕ) → Polynomial ℤ\n  | 0, _ => 1\n  | n + 1, f =>\n    ∑ i : Fin (n + 1),\n      if f i = 1 then\n        Polynomial.X ^ i.val * ibarraStarPlucking n (fun j => max 1 (f (i.succAbove j) - 1))\n      else 0\n\n/-- Conjecture 4.1 of Ibarra, Landry, Montoya-Vega and Przytycki,\narXiv:2311.18059v1, p. 12. Every ordered assignment of delays one or two\non a finite plane rooted star yields weakly unimodal coefficients. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (f : Fin n → ℕ), (∀ i, f i = 1 ∨ f i = 2) →\n    ∃ peak : ℕ,\n      (∀ i j : ℕ, i ≤ j → j ≤ peak →\n        (ibarraStarPlucking n f).coeff i ≤ (ibarraStarPlucking n f).coeff j) ∧\n      (∀ i j : ℕ, peak ≤ i → i ≤ j →\n        (ibarraStarPlucking n f).coeff j ≤ (ibarraStarPlucking n f).coeff i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed72bbe3c9d30d268780b4b14dd928ac6ab641f8",
+  "reading": {
+    "en": {
+      "contribution": "Once any eligible ray is removed, every surviving ray has delay one. The polynomial is the sum of the first-move weights times the q-factorial for the surviving rays. The first factor from the q-factorial creates a weak peak when there are at least two rays. Each later factor preserves a weak peak. The Lean proof also covers the root-only star, single rays and the zero polynomial. Open Problem 4.2 is the separate question about anti-unimodal delays on general plane rooted trees.",
+      "credit": "Dionne Ibarra, Alex Landry, Gabriel Montoya-Vega and Józef H. Przytycki posed Conjecture 4.1. Their paper gives the product formula, proves that the first multiplication by a sum of consecutive powers creates a weak peak, and proves the full product in the symmetric case. The cited Trureturing proof covers every order of the delays.",
+      "motivation": "A plucking polynomial records the ways to remove leaves from a rooted tree, weighted by where each removal occurs. On a star, delays of one or two can make the available first moves alternate along the rays. The authors asked whether the resulting coefficient sequence still rises to a peak and then falls, with ties allowed.",
+      "statement": "Let $T$ be a finite plane rooted star with $n$ rays. Assign each ray a delay of $1$ or $2$, in arbitrary order. Then the delayed plucking polynomial $Q(T,f)$ is unimodal. In other words, there is a nonnegative coefficient index up to which the coefficients weakly increase and after which they weakly decrease.",
+      "title": "Ibarra et al.’s Conjecture 4.1 on unimodality of delayed star plucking polynomials"
+    },
+    "zh": {
+      "contribution": "摘去任一条当前可摘的射线后，其余射线的延迟都变为一。多项式等于第一步各种选择的权重之和乘以剩余射线所对应的 q 阶乘。至少有两条射线时，q 阶乘的第一个因子使系数成为弱单峰序列，后续各因子保持这一性质。Lean 证明也涵盖只有根的星形树、只有一条射线的星形树以及零多项式。开放问题 4.2 则单独讨论一般平面有根树上的反单峰延迟。",
+      "credit": "Dionne Ibarra、Alex Landry、Gabriel Montoya-Vega 和 Józef H. Przytycki 提出了猜想 4.1。他们给出乘积公式，证明第一次乘以一段连续幂的和会产生弱单峰序列，并在对称情形下证明整个乘积的单峰性。所引 Trureturing 证明涵盖延迟的任意排列。",
+      "motivation": "摘叶多项式用权重记录有根树的各种摘叶次序，每次摘叶的权重由被摘叶子的位置决定。在星形树上，延迟为一或二时，第一步能摘去和不能摘去的射线可能交错排列。作者问，无论这些延迟怎样排列，所得系数能否总是先弱递增至一个峰值，再弱递减。",
+      "statement": "设 $T$ 是有 $n$ 条射线的有限平面有根星形树。每条射线的延迟取 $1$ 或 $2$，次序任意。则带延迟的摘叶多项式 $Q(T,f)$ 是单峰的。也就是说，存在一个非负整数下标，使得系数直至该下标弱递增，此后弱递减。",
+      "title": "Ibarra 等人关于星形树带延迟摘叶多项式单峰性的猜想 4.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-224743-4D11-IbarraStarPluckingUnimodality",
+  "review_scope": {
+    "boundary_cases": "The root-only star gives one. A single ray gives one for delay one and zero for delay two. A nonempty all-two assignment gives the empty sum zero. The all-one assignment gives the q-factorial for the original number of rays. Constant and zero polynomials have a peak at zero. The weak inequalities allow a plateau, and missing terms and indices past the degree have coefficient zero.",
+    "correspondence": {
+      "conclusion": "There is a natural coefficient index through which the coefficients weakly increase and from which they weakly decrease. Lean uses every natural index with the usual zero coefficients past the degree.",
+      "correspondence": "Enumerating the rays from the right identifies every finite plane rooted star, up to order-preserving relabeling, with a root and Fin n. The map i.succAbove skips exactly the deleted index and preserves the remaining order. The right-edge weight in Definition 1.2 becomes q to the power i. The target and upstream recurrences are equal by induction. Nonnegativity of the coefficients makes the finite and zero-padded peak formulations equivalent.",
+      "definitions": "A ray is a leaf directly attached to the root. A ray’s right-to-left index counts the edges on its right. The root-only polynomial is one. The nonempty recursion sums the terms for delay-one rays. Each term deletes that ray, preserves the others’ order, lowers their delays by one with floor one, and multiplies the resulting polynomial by q to the index of the deleted ray.",
+      "hypotheses": "The star is finite, plane and rooted. Every ray has delay one or two. Every natural number of rays is allowed, and the delay assignment can be any function on the ordered rays.",
+      "reviewer": "site-review-npuRd-QmudzNlIB01eKNUlxy6z8xXdj1pgOiZfMr3XU",
+      "scope": "Entry 4D11 revision 1 covers Conjecture 4.1 and both localizations. Open Problem 4.2, registered separately as 3084, concerns valley-shaped positive delays on general plane rooted trees and has its own refutation. The unnumbered question on star delays one, two or three and the delay-four family in Example 3.1 are separate.",
+      "source_statement": "Dionne Ibarra, Alex Landry, Gabriel Montoya-Vega and Józef H. Przytycki, Exploring Unimodality of the Plucking Polynomial with Delay Function, arXiv:2311.18059v1, Section 4, Conjecture 4.1, p. 12. The displayed recursion, mixed-delay example and equivalent nonempty-star product are in Definition 1.7 and Example 1.8 (p. 4) and Proposition 2.5 (p. 7). https://arxiv.org/pdf/2311.18059v1#page=12"
+    },
+    "dependencies": "The target imports Mathlib’s polynomial coefficient and finite big-operator modules. The pinned Trureturing theorem proves the result via starPlucking_factorization, unimodal_first_window, unimodal_window and unimodal_mul_qFactorial. The original paper provides the recursion, the factorization, the first uniform convolution and the symmetric case. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/PluckingPolynomial/IbarraStarUnimodality.lean#L305-L351",
+    "domains": "All n in the natural numbers, all functions from the ordered set Fin n to the natural numbers whose values are one or two, and all natural coefficient indices. The polynomial has integer coefficients, which are nonnegative by the recurrence.",
+    "nonvacuity": "Every binary eligibility sequence specifies actual ordered delays. For four rays from right to left with delays one, two, one, two, the eligibility coefficients are 1, 0, 1, 0 and the plucking coefficients from degree zero through five are 1, 2, 3, 3, 2, 1. The delays rise, fall and rise, and the eligibility coefficients are asymmetric.",
+    "preparer": "site-publication-ed72bbe3c9d30d268780b4b14dd928ac6ab641f8",
+    "reviewer": "site-review-npuRd-QmudzNlIB01eKNUlxy6z8xXdj1pgOiZfMr3XU",
+    "source_sha256": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56",
+    "target_digest": "14090cefc36620e98858b56ab214d7d65d96d891feef640e8e073b1dc6ade087"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dionne Ibarra",
+      "Alex Landry",
+      "Gabriel Montoya-Vega",
+      "Józef H. Przytycki"
+    ],
+    "locator": "arXiv:2311.18059v1, Section 4, Conjecture 4.1, page 12",
+    "path": "README.md",
+    "prior_credit": "Ibarra, Landry, Montoya-Vega and Przytycki posed Conjecture 4.1. Their Proposition 2.5 gives the product formula, Proposition 2.6 proves unimodality after the first uniform convolution, and Corollary 2.7 proves the symmetric case. The pinned Trureturing Lean theorem proves the full conjecture for arbitrary order.",
+    "revision": "ed72bbe3c9d30d268780b4b14dd928ac6ab641f8",
+    "sha256": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56"
+  },
+  "source_digest": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56",
+  "sources": {
+    "README.md": {
+      "sha256": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Algebra.BigOperators.Fin\n\nopen scoped BigOperators\n\n/-- The rays of the plane star are indexed from right to left. After ray `i`\nis removed, `i.succAbove` identifies the surviving rays in their original order. -/\nnoncomputable def ibarraStarPlucking : (n : ℕ) → (Fin n → ℕ) → Polynomial ℤ\n  | 0, _ => 1\n  | n + 1, f =>\n    ∑ i : Fin (n + 1),\n      if f i = 1 then\n        Polynomial.X ^ i.val * ibarraStarPlucking n (fun j => max 1 (f (i.succAbove j) - 1))\n      else 0\n\n/-- Conjecture 4.1 of Ibarra, Landry, Montoya-Vega and Przytycki,\narXiv:2311.18059v1, p. 12. Every ordered assignment of delays one or two\non a finite plane rooted star yields weakly unimodal coefficients. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (f : Fin n → ℕ), (∀ i, f i = 1 ∨ f i = 2) →\n    ∃ peak : ℕ,\n      (∀ i j : ℕ, i ≤ j → j ≤ peak →\n        (ibarraStarPlucking n f).coeff i ≤ (ibarraStarPlucking n f).coeff j) ∧\n      (∀ i j : ℕ, peak ≤ i → i ≤ j →\n        (ibarraStarPlucking n f).coeff j ≤ (ibarraStarPlucking n f).coeff i)\n",
+    "state": "preparing",
+    "target_digest": "14090cefc36620e98858b56ab214d7d65d96d891feef640e8e073b1dc6ade087"
+  },
+  "target_id": "proposition"
+}

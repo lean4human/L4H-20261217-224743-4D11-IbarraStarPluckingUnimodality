@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero rays give the unique empty assignment. Constant one and constant two are both allowed. The proof splits off zero and one ray before the general convolution argument.",
+      "clause": "every-ordered-star-and-delay-assignment",
+      "conclusion": "The theorem has unbounded star size and covers every right-to-left order of delays, including all asymmetric assignments.",
+      "definitions": "The natural number n is the ray count. The order on Fin n lists the rays from right to left. The root and these ordered rays determine the star up to order-preserving relabeling.",
+      "dependencies": "FrozenTarget.lean lines 16–25 and Upstream.lean lines 305–351, with the general delay predicate preserved by the recurrence equality.",
+      "hypotheses": "A finite plane rooted star with each delay in the set consisting of one and two. The pointwise delay test is the only condition on the assignment.",
+      "nonvacuity": "For each n there are 2 to the power n admissible ordered assignments. Delays one, two, one, two on four rays lie in the stated domain.",
+      "quantifiers": "For every natural n, the target quantifies over every f from Fin n to the natural numbers. Each indexed ray must have delay one or two. The peak is chosen after n and f.",
+      "scope_and_credit": "Conjecture 4.1 on p. 12 supplies the finite-star question. Proposition 2.5 on p. 7 fixes right-to-left order. Both localizations explicitly allow arbitrary ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-ray star is handled by the separate nonempty recurrence and gives one or zero according to its delay.",
+      "clause": "root-only-base-case",
+      "conclusion": "The coefficient sequence is one followed by zeros, with peak index zero.",
+      "definitions": "With no rays there is only the root. The defining equation gives the constant polynomial one.",
+      "dependencies": "FrozenTarget.lean lines 8–9 and Upstream.lean lines 176–177 and 310–319.",
+      "hypotheses": "The pointwise delay condition is vacuous on Fin 0.",
+      "nonvacuity": "The finite star with one vertex is represented directly, and its constant coefficient is one.",
+      "quantifiers": "The recursive definition applies at n equal to zero with the unique empty delay function.",
+      "scope_and_credit": "Definition 1.7 on p. 4 supplies the base case. English and Simplified Chinese both state the same constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no eligible ray all summands are zero. Deleting an endpoint preserves the others’ relative order, and deleting the sole eligible ray in a one-ray star leaves the root-only polynomial.",
+      "clause": "eligible-rays-and-order-preserving-deletion",
+      "conclusion": "The recursion has exactly the paper’s eligible terms. On a nonempty star it equals the eligibility polynomial times the q-factorial for one fewer ray, and every zero-one vector arises as the eligibility coefficients.",
+      "definitions": "An eligible ray has delay one. The map i.succAbove sends each new index to the corresponding old one, skipping i. Polynomial.X to the power i.val encodes the current right-edge count. Natural subtraction followed by max with one implements the floor-one update on the positive delays.",
+      "dependencies": "FrozenTarget.lean lines 8–14. Upstream.lean lines 165–218 provide the quantum integers, factorial, matching recursion, factorization and eligibility coefficient formula.",
+      "hypotheses": "Every surviving ray of a star is already a leaf. When the initial delays are one or two, every surviving delay becomes one after an eligible pluck.",
+      "nonvacuity": "Right-to-left delays one, two, one, two give first terms at powers zero and two, so a mixed-delay assignment can give a nonzero polynomial.",
+      "quantifiers": "For each nonempty star the sum runs over every index in Fin (n + 1). Each summand tests that index’s delay. The update applies to every surviving index.",
+      "scope_and_credit": "Definition 1.2 on p. 2 supplies the exponent. The displayed recursion and Example 1.8 on p. 4 and Proposition 2.5 on p. 7 agree on eligibility. The prose zero condition in Definition 1.7 says “any leaf,” which conflicts with that worked example and product. The localizations follow the display and examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-one factor for two rays works directly. A tie at the middle step is allowed. The proof handles root-only and one-ray stars by their singleton support.",
+      "clause": "weak-coefficient-peak",
+      "conclusion": "Successive differences equal the entering coefficient minus the leaving coefficient. For the first window, the support gives a weak rise before the step at n − 1 and a weak fall after it. Either sign at that step gives a peak. For every later window, differences in the interval straddling the old peak weakly decrease, with weak rising steps before the interval and weak falling steps after it.",
+      "definitions": "The comparison is weak on both sides, so any qualifying index of a flat maximum can be used. The proof first works with coefficients on the integer line, extending by zero on its left.",
+      "dependencies": "Upstream.lean lines 43–155 prove the signed-index peak and window lemmas, lines 253–273 identify multiplication with the sliding sum, and lines 295–351 iterate and return ordinary coefficients.",
+      "hypotheses": "The first eligibility sequence is nonnegative and supported on indices 0 through n − 1. This suffices for the first window of length n − 1 when n ≥ 2. Each later window requires weak unimodality of the previous sequence.",
+      "nonvacuity": "The sequence 1, 0, 1, 0 can be the input. It has a strict drop followed by a strict rise. The four-ray polynomial has the two equal peak coefficients 3, 3.",
+      "quantifiers": "For each eligible n and f there exists a natural peak. The rising clause compares every pair i ≤ j ≤ peak, and the falling clause compares every pair peak ≤ i ≤ j.",
+      "scope_and_credit": "Section 2.1 gives weak unimodality. Proposition 2.6 gives the first convolution and Corollary 2.7 gives the symmetric full factorial. The pinned proof iterates without a symmetry assumption and proves the full Conjecture 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-two assignment on a nonempty star yields zero at every natural coefficient index. The root-only and singleton-delay-one cases have only a constant coefficient. Internal zeros remain part of the comparisons.",
+      "clause": "zero-padding-and-zero-polynomial",
+      "conclusion": "A finite weak peak also works with the zero tail, since the tail is constant at zero and coefficients are nonnegative. Conversely one can keep a peak at or below the degree, or use the degree if the all-indices peak is later. The zero polynomial has peak zero.",
+      "definitions": "A Mathlib polynomial has coefficient zero at indices beyond its degree. Its recursion consists of zero, one, monomial shifts and sums, so all its coefficients are nonnegative.",
+      "dependencies": "FrozenTarget.lean lines 8–25, Mathlib polynomial coefficients, and the signed-to-natural step in Upstream.lean lines 335–351.",
+      "hypotheses": "The nonnegative coefficients permit appending zeros to the finite coefficient list. The zero polynomial is counted as unimodal.",
+      "nonvacuity": "A single ray of delay two already realizes the zero polynomial within the required delay domain.",
+      "quantifiers": "The peak inequalities in the target quantify over all natural coefficient indices. The recurrence also permits the zero polynomial.",
+      "scope_and_credit": "The paper’s weak coefficient definition is in Section 2.1 on p. 5. Both localizations state the zero padding and zero-polynomial conventions explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "069f4533a874bbf1c8647cef0d2a5bec576d9b0726acf0def65616799625bbc3",
+  "repository": "lean4human/L4H-20261217-224743-4D11-IbarraStarPluckingUnimodality",
+  "reviewer_operation": "site-review-npuRd-QmudzNlIB01eKNUlxy6z8xXdj1pgOiZfMr3XU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The supplied Original.txt exactly matches layout-preserving text extracted from arXiv:2311.18059v1. The conjecture on p. 12 covers every star and every ordered one-or-two assignment. Its report of checks up to eight leaves describes evidence, and the Lean theorem quantifies over arbitrary natural n. The pointwise wording of Conjecture 4.1 and Proposition 2.5 includes the constant assignments. Definition 1.7’s displayed sum, Example 1.8 and Proposition 2.5 justify using zero when no eligible ray exists, despite the “any leaf” sentence. The expanded coefficients in Proposition 2.6 and the Lean window identity give the middle-step difference as the last eligibility coefficient minus the first. The printed ε_n − ε_{n−1} on p. 8 conflicts with its own expansion and case split. The pinned theorem covers the full factorial by iterating uniform convolution. Its separate size-zero and size-one branches, arbitrary ordered delay function and natural coefficient conclusion match the frozen target exactly. I ran Lean 4.35.0 with the pinned Mathlib revision on FrozenTarget.lean standalone, then on the exact upstream source with the unchanged target body and an induction bridge for equality of the recurrences. The target’s imports already occur in the upstream import list. The bridge applies the pinned theorem to the exact target and Lean reports only propext, Classical.choice and Quot.sound for the target and checked proof. The frozen manuscript and target match their pinned GitHub files byte for byte. The upstream source matches the pinned GitHub file and recorded Git blob. The target’s SHA-256 matches review-context.json and the embedded Lean text matches FrozenTarget.lean byte for byte. I compared the title, statement, source and assumptions in English and Simplified Chinese with the verified publication request and read both localizations. The English admin preview also matches the frozen manuscript. All five statement and seven assumption formulas per language match in content and order and render in the supplied KaTeX previews. All five proposal excerpts and five Lean fragments are unique contiguous byte substrings of the indicated frozen files. The separate 3084 receipt and pinned refutation identify Open Problem 4.2 as the question for arbitrary finite plane rooted trees with valley-shaped positive delays. Its eight-edge witness has coefficients 8, 7, 8 at degrees 10, 11, 12. The unnumbered question on delays one, two or three on p. 12 and Example 3.1’s conjecture for two ones, more than six fours, then two ones on pp. 9–10 are separate source questions.",
+  "source_digest": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56",
+  "target_id": "proposition"
+}
