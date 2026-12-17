@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-224743-4D11-IbarraStarPluckingUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "14090cefc36620e98858b56ab214d7d65d96d891feef640e8e073b1dc6ade087",
+      "source": {
+        "revision": "ed72bbe3c9d30d268780b4b14dd928ac6ab641f8",
+        "path": "README.md",
+        "sha256": "27098da5ed72de41a522d52fed003d2b4003e24853dbe2fe2264feb3d5855b56",
+        "authors": [
+          "Dionne Ibarra",
+          "Alex Landry",
+          "Gabriel Montoya-Vega",
+          "Józef H. Przytycki"
+        ],
+        "locator": "arXiv:2311.18059v1, Section 4, Conjecture 4.1, page 12",
+        "prior_credit": "Ibarra, Landry, Montoya-Vega and Przytycki posed Conjecture 4.1. Their Proposition 2.5 gives the product formula, Proposition 2.6 proves unimodality after the first uniform convolution, and Corollary 2.7 proves the symmetric case. The pinned Trureturing Lean theorem proves the full conjecture for arbitrary order."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite plane rooted star with $n$ rays. Assign each ray a delay of $1$ or $2$, in arbitrary order. Then the delayed plucking polynomial $Q(T,f)$ is unimodal. In other words, there is a nonnegative coefficient index up to which the coefficients weakly increase and after which they weakly decrease.",
+          "title": "Ibarra et al.’s Conjecture 4.1 on unimodality of delayed star plucking polynomials",
+          "value": "After the first pluck, all surviving delays are one. On a nonempty star the polynomial is the product of the first-pluck polynomial and a q-factorial. The first factor has an arbitrary sequence of zero and one coefficients. For stars with at least two rays, the pinned proof shows that the first uniform convolution creates a weak peak and that the remaining uniform convolutions preserve unimodality."
+        },
+        "zh": {
+          "statement": "设 $T$ 是有 $n$ 条射线的有限平面有根星形树。每条射线的延迟取 $1$ 或 $2$，次序任意。则带延迟的摘叶多项式 $Q(T,f)$ 是单峰的。也就是说，存在一个非负整数下标，使得系数直至该下标弱递增，此后弱递减。",
+          "title": "Ibarra 等人关于星形树带延迟摘叶多项式单峰性的猜想 4.1",
+          "value": "第一次摘叶后，所有保留射线的延迟都变为一。对于至少有一条射线的星形树，其多项式是首次摘叶对应的多项式与一个 q 阶乘的乘积。第一个因子的系数可以是任意的零一序列。对于至少有两条射线的星形树，所引证明表明，第一次与一段全为一的系数序列卷积后得到弱单峰序列，其后的同类卷积保持单峰性。"
+        }
+      }
+    }
+  }
 }
